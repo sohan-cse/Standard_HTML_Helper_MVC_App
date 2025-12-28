@@ -1,0 +1,64 @@
+﻿@{
+    ViewData["Title"] = "SignUp Page";
+}
+
+<h2>SignUp Form using HTML Helper Methods</h2>
+
+@using (Html.BeginForm("ShowData", "Home"))
+{
+    List<string> course = new List<string> { "C++","C#","Java","OOP","DSA","DBMS","SDA","OS"};
+    <div class="mb-3">
+        @Html.Label("","First Name", new { @class = "form-label" })
+        @Html.TextBox("FirstName", "", new { @class = "form-control", placeholder = "Enter First Name" })
+    </div>
+    <div class="mb-3">
+        @Html.Label("","Last Name", new { @class = "form-label" })
+        @Html.TextBox("LastName", "", new { @class = "form-control", placeholder = "Enter Last Name" })
+    </div>
+    
+    <div class="mb-3">
+        @Html.Label("","Email", new { @class = "form-label" })
+        @Html.TextBox("Email", "", new { @class = "form-control", placeholder = "Enter Email", type = "email" })
+    </div>
+    <div class="mb-3">
+        @Html.Label("","Password", new { @class = "form-label" })
+        @Html.Password("Password", "", new { @class = "form-control", placeholder = "Enter Password" })
+    </div>
+    <div class="mb-3">
+        @Html.Label("", "Re-Type Password", new { @class = "form-label" })
+        @Html.Password("RePassword", "", new { @class = "form-control", placeholder = "Re-Type Password" })
+    </div>
+    <div class="mb-3">
+        @Html.Label("gen", "Select Gender", new { @class = "form-label" })
+        @Html.RadioButton("gen", "Male", true, new { id = "male" })Male
+        @Html.RadioButton("gen", "Female", false, new { id = "female" })Female
+        @Html.RadioButton("gen", "Others", false, new { id = "others" })Others
+    </div>
+    <div class="mb-3">
+        @Html.Label("courses", "Select Courses", new { @class = "form-label" })
+        @Html.DropDownList("courses", new SelectList(course), "Select Courses", new { @class = "form-select" })
+     </div>
+     <div class="mb-3">
+        @Html.Label("", "Hobbies", new { @class = "form-label" })
+        @Html.CheckBox("hobby1", false, new { id = "hobby1" })<label for="hobby1">Reading</label>
+        @Html.CheckBox("hobby2", false, new { id = "hobby2" })<label for="hobby2">Traveling</label>
+        @Html.CheckBox("hobby3", false, new { id = "hobby3" })<label for="hobby3">Gaming</label>
+        @Html.CheckBox("hobby4", false, new { id = "hobby4" })<label for="hobby4">Cooking</label>
+        @Html.CheckBox("hobby5", false, new { id = "hobby5" })<label for="hobby5">Sports</label>
+     </div>
+
+     <div>
+         @Html.Label("address", "Address", new { @class = "form-label" })
+        @Html.TextArea("address", "", 5, 30, new { @class = "form-control", placeholder = "Enter Address" })
+     </div>
+     <div>
+        @Html.Hidden("UserId", "1001")
+     </div>
+    <div class="mb-3">
+        <input type="submit" value="Sign Up" class="btn btn-primary" />
+        <input type="reset" value="Reset" class="btn btn-secondary" />
+    </div>
+    <div>
+        @Html.ActionLink("Back to Home", "Index", "Home", null, new { @class = "btn btn-info" })
+    </div>
+}
